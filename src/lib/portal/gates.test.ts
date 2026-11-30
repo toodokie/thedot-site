@@ -282,6 +282,16 @@ describe('deriveMyTasks', () => {
       kind: 'action', gate: 'review-client-changes', plannedDate: '2026-08-24',
     })
   })
+  it('keeps a closed review decision off the task board after verified publication', () => {
+    const published = piece({
+      currentDecision: 'change_requested', openClientEdits: 0,
+      platforms: ['youtube'], plannedDate: '2026-10-07',
+      dests: [dest('youtube', { publicationStatus: 'live', verified: true })],
+    })
+    expect(deriveMyTasks([published], [], '2026-11-30')).toEqual([])
+    expect(deriveMyTasks([{ ...published, openClientEdits: 1 }], [], '2026-11-30'))
+      .toEqual([expect.objectContaining({ gate: 'review-client-changes', clientEditCount: 1 })])
+  })
   it('surfaces open binding edits even when the package decision has not changed', () => {
     const tasks = deriveMyTasks([piece({
       openClientEdits: 2,

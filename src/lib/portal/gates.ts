@@ -469,10 +469,11 @@ export function deriveMyTasks(
       title: piece.title,
       plannedDate: day(piece.plannedDate),
     }
-    // A binding final-package change request is the agency's next move. It must win over
-    // an older plan cycle, otherwise the precise client request is replaced by the generic
-    // "plan direction" label and disappears from the top of My Tasks.
-    if ((piece.openClientEdits ?? 0) > 0 || piece.currentDecision === 'change_requested') {
+    const stage = deriveContentStage(piece)
+    // Open edits take precedence over plan work. A closed historical decision on a
+    // fully published piece carries no agency review task.
+    if ((piece.openClientEdits ?? 0) > 0
+        || (piece.currentDecision === 'change_requested' && stage.stage !== 'done')) {
       tasks.push({ kind: 'action', ...pieceTask, gate: 'review-client-changes', dest: null,
         moreOpen: 0, postPublishProofRecord: false,
         clientEditCount: piece.openClientEdits && piece.openClientEdits > 0 ? piece.openClientEdits : undefined })
@@ -482,7 +483,7 @@ export function deriveMyTasks(
     // direction and any fact-checked copy that is already visible, never the later
     // version-bound final copy-plus-design approval.
     // Once released, the version-bound final review below owns the wait instead.
-    if (planCyclePending(piece)) {
+    if (stage.stage !== 'done' && planCyclePending(piece)) {
       const days = businessDaysBetween(piece.ideaApprovalSentAt, todayIso)
       if (piece.ideaDecision === 'change_requested') {
         tasks.push({ kind: 'action', ...pieceTask, gate: 'review-plan-changes', dest: null,
@@ -498,7 +499,6 @@ export function deriveMyTasks(
     // can retain historical source/design/approval rows forever, but those rows must never
     // resurrect as "Send to Maria" or "Post" in today's urgent work. Historical gaps are
     // evidence reconciliation, not production deadlines.
-    const stage = deriveContentStage(piece)
     // Released while the (never-decided, heads-up) plan cycle is still open: the wait is
     // Maria's final review of the released package, counted from when it was sent.
     if (stage.stage === 'awaiting_decision' && planCycleSupersededByRelease(piece)) {
