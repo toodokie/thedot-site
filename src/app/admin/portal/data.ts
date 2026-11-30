@@ -155,15 +155,22 @@ export async function loadMyTasksData(): Promise<{
   if (failure) throw new Error(`Portal admin data unavailable: ${failure.message}`)
   const clientMap = new Map((clients.data ?? []).map((client) => [client.id, client]))
   const opsClientName = opsClientNamer(clientMap)
+  const isLiveClient = (clientId: string | null | undefined) => (
+    !clientId || clientMap.get(clientId)?.slug !== 'kanset-sandbox'
+  )
   // openClientEdits is filled by the loader, so My Tasks and the Pieces table agree.
-  const pieces = await loadAgencyStagePieces(admin)
-  const openComments = (await loadAdminComments()).filter((comment) => !comment.resolved)
-  const adminOpsTasks: OpsTaskRow[] = (opsTasks.data ?? []).map((task) => ({
+  const livePieces = (await loadAgencyStagePieces(admin))
+    .filter((piece) => isLiveClient(piece.clientId))
+  const publishedPieceKeys = new Set(livePieces
+    .filter((piece) => piece.status === 'posted')
+    .map((piece) => `${piece.clientId}/${piece.contentId}`))
+  const openComments = (await loadAdminComments()).filter((comment) => !comment.resolved && isLiveClient(comment.clientId))
+  const adminOpsTasks: OpsTaskRow[] = (opsTasks.data ?? []).filter((task) => isLiveClient(task.client_id)).map((task) => ({
     id: task.id, clientId: task.client_id, clientName: opsClientName(task.client_id),
     title: task.title, category: task.category, due_date: task.due_date,
     trigger_note: task.trigger_note, status: task.status,
   }))
-  const completedOps: CompletedOpsTask[] = (completedOpsRows.data ?? []).map((task) => ({
+  const completedOps: CompletedOpsTask[] = (completedOpsRows.data ?? []).filter((task) => isLiveClient(task.client_id)).map((task) => ({
     id: task.id, clientName: opsClientName(task.client_id),
     title: task.title, category: task.category, status: task.status,
     triggerNote: task.trigger_note, completionNote: task.completion_note, completedAt: task.completed_at,
@@ -180,7 +187,7 @@ export async function loadMyTasksData(): Promise<{
       authorName: message.author_name, body: message.body,
     })
   }
-  const openProposals = (proposals.data ?? []).map((proposal) => ({ id: proposal.id,
+  const openProposals = (proposals.data ?? []).filter((proposal) => isLiveClient(proposal.client_id)).map((proposal) => ({ id: proposal.id,
     clientName: opsClientName(proposal.client_id), title: proposal.title, submittedAt: proposal.submitted_at,
     latestClientReply: latestClientReply.get(proposal.id) ?? null }))
   // A failed signal read must not hide My Tasks; it shows as an alert in the panel instead.
@@ -196,8 +203,16 @@ export async function loadMyTasksData(): Promise<{
   } catch (error) {
     signalsError = error instanceof Error ? error.message : String(error)
   }
-  return { pieces, opsTasks: adminOpsTasks, completedOps, openComments, openProposals, todayIso: torontoToday(),
-    clientSignals, unsentDraftAlerts, releaseMediaAlerts, signalsError, nowIso: now.toISOString() }
+  const liveClientSignals = clientSignals.filter((signal) => (
+    isLiveClient(signal.clientId)
+    && (signal.kind !== 'review_drafts_carried_over'
+      || !publishedPieceKeys.has(`${signal.clientId}/${signal.pieceKey}`))
+  ))
+  return { pieces: livePieces, opsTasks: adminOpsTasks, completedOps, openComments, openProposals,
+    todayIso: torontoToday(), clientSignals: liveClientSignals,
+    unsentDraftAlerts: unsentDraftAlerts.filter((alert) => isLiveClient(alert.client_id)),
+    releaseMediaAlerts: releaseMediaAlerts.filter((alert) => isLiveClient(alert.client_id)),
+    signalsError, nowIso: now.toISOString() }
 }
 
 // ---- Pieces: the per-piece gate strip. loadAgencyStagePieces runs its own service-role

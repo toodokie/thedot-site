@@ -159,8 +159,11 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
   const renderReviewRow = (it: ContentRowType, overdue = false) => {
     const reReview = reReviewByContentId.get(it.id)
     const timing = overdue ? null : getPlannedReviewTiming(it.planned_date, todayIso)
+    const postingNote = it.schedule_state === 'scheduled' ? 'Posting is already booked.'
+      : it.schedule_state === 'partially_scheduled' ? 'Some platforms are already booked.' : undefined
     return <ContentRow key={it.id} it={it} slug={slug} priority
       plannedDay={timing?.label}
+      postingNote={postingNote}
       stageChip={it.format === 'editorial_brief' ? 'guidance needed'
         : copyOnlyIds.has(it.id) ? 'copy ready · design coming' : 'ready to approve'}
       note={reReview ? `updated after your feedback · v${it.version}` : undefined} />
@@ -226,7 +229,7 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
             )}
             {overdueReviews.length > 0 && (
               <Panel label={`Review overdue (${overdueReviews.length})`}
-                note="These still need your review. After approval, posting moves to the next available slot.">
+                note="These still need your review. Booked posts show their scheduling status below.">
                 {overdueReviews.map(it => renderReviewRow(it, true))}
               </Panel>
             )}

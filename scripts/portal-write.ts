@@ -59,7 +59,7 @@ const assertNoteGrammarSafe = (value: string | null, field: string) => {
 
 async function main() {
   const [command, inputPath, ...rest] = process.argv.slice(2)
-  if (!command || !inputPath) throw new Error('usage: portal-write <recommendation|link|report|report-notify|communication|proposal-draft|proposal-revise|proposal-submit|proposal-reply|external-decision|courtesy-release|reopen-review|applied-release|supersede|override-destination|schedule-confirm|publication-confirm|invoice|idea|news-idea|idea-status|design-link|visual-revision|visual-revision-ready|review-asset|review-asset-remove|plan-cycle|plan-cycle-stage|plan-cycle-close|plan-cycle-decision|plan-date|gate|status-gates|ops-task|ops-task-complete|archive-draft|review-preview> <payload.json> [--dry-run] [--pack <path>]')
+  if (!command || !inputPath) throw new Error('usage: portal-write <recommendation|link|report|report-notify|communication|proposal-draft|proposal-revise|proposal-submit|proposal-reply|external-decision|courtesy-release|keep-review-open|reopen-review|applied-release|supersede|override-destination|schedule-confirm|publication-confirm|invoice|idea|news-idea|idea-status|design-link|visual-revision|visual-revision-ready|review-asset|review-asset-remove|plan-cycle|plan-cycle-stage|plan-cycle-close|plan-cycle-decision|plan-date|gate|status-gates|ops-task|ops-task-complete|archive-draft|review-preview> <payload.json> [--dry-run] [--pack <path>]')
   const dryRun = rest.includes('--dry-run')
   const packIndex = rest.indexOf('--pack')
   const packPath = packIndex >= 0 ? rest[packIndex + 1] ?? null : null
@@ -222,6 +222,19 @@ async function main() {
     externalContentVersion = integer(payload.contentVersion, 'contentVersion', 1)
     releaseCommand = true; releaseMediaReason = validateNoMediaReason(payload.noMediaReason)
     rpc = 'record_content_courtesy_release'; args = {
+      p_content_id: null, p_content_version: externalContentVersion, p_reason: reason,
+      p_actor_key: actor, p_idempotency_key: idempotency,
+    }
+  } else if (command === 'keep-review-open') {
+    const reason = requiredText(payload.reason, 'reason', 2000)
+    assertClientSafeAgencyText({ reason })
+    if (!/^Agency review authorized by Anastasia:/i.test(reason))
+      throw new Error('reason must start "Agency review authorized by Anastasia:"')
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(idempotency))
+      throw new Error('idempotencyKey must be a UUID')
+    externalContentId = requiredText(payload.contentId, 'contentId', 200)
+    externalContentVersion = integer(payload.contentVersion, 'contentVersion', 1)
+    rpc = 'agency_keep_review_open'; args = {
       p_content_id: null, p_content_version: externalContentVersion, p_reason: reason,
       p_actor_key: actor, p_idempotency_key: idempotency,
     }
