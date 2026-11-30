@@ -80,6 +80,17 @@ describe('MyTasksAdmin', () => {
     expect(screen.getByText('Evidence').nextElementSibling).toHaveTextContent('1')
   })
 
+  it('keeps undated booking prompts off My Tasks', () => {
+    const undated = piece('Booking removed from plan', {
+      plannedDate: null, currentDecision: 'approved', platforms: ['instagram'],
+      dests: [{ destination: 'instagram', scheduleStatus: 'pending', publicationStatus: null,
+        verified: false, scheduledAt: null, liveUrl: null }],
+    })
+    render(<MyTasksAdmin pieces={[undated]} opsTasks={[]} completedOps={[]}
+      openComments={[]} openProposals={[]} todayIso="2026-08-24" />)
+    expect(screen.queryByRole('link', { name: 'Booking removed from plan' })).not.toBeInTheDocument()
+  })
+
   it('puts signals from Maria under "Need you"', () => {
     render(<MyTasksAdmin pieces={[]} opsTasks={[]} completedOps={[]} openComments={[]} openProposals={[]}
       todayIso="2026-10-03" nowIso="2026-10-03T16:00:00.000Z" signalsError={null}
