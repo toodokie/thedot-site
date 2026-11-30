@@ -213,7 +213,10 @@ export function MyTasksAdmin({ pieces, opsTasks, completedOps, openComments, ope
   nowIso?: string
 }) {
   const tasks = deriveMyTasks(pieces, opsTasks, todayIso)
-  const actions = tasks.filter((task) => task.kind === 'action')
+  // An undated piece stays in Pieces. My Tasks asks for a booking once the piece
+  // has a planned slot. Clearing a slot must not move the same prompt to Coming up.
+  const actions = tasks.filter((task) => task.kind === 'action'
+    && (task.gate !== 'scheduled' || task.plannedDate !== null))
   const linkPending = tasks.filter((task) => task.kind === 'link_pending')
   const reconciliation = tasks.filter((task) => task.kind === 'reconciliation')
   const maria = tasks.filter((task) => task.kind === 'waiting_maria')
