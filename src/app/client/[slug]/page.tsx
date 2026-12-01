@@ -23,10 +23,14 @@ import styles from './overview.module.css'
 
 // One consistent section box for every group. `note` renders a small clarifying line
 // under the label (used to explain whose action a bucket is waiting on).
-function Panel({ label, note, children }: { label: string; note?: string; children: React.ReactNode }) {
+function Panel({ label, note, prominent = false, children }: { label: string; note?: string; prominent?: boolean; children: React.ReactNode }) {
   return (
     <section className={styles.panel}>
-      <h2 className={styles.panelHead}><Eyebrow tone="grey">{label}</Eyebrow></h2>
+      {prominent ? (
+        <div className={styles.reviewHeading}><Heading level={4} as="h2">{label}</Heading></div>
+      ) : (
+        <h2 className={styles.panelHead}><Eyebrow tone="grey">{label}</Eyebrow></h2>
+      )}
       {note && <p className={styles.panelNote}>{note}</p>}
       {children}
     </section>
@@ -223,13 +227,13 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
         <div className={styles.grid}>
           <div>
             {nextReviews.length > 0 && (
-              <Panel label={`Review next (${nextReviews.length})`} note="Upcoming and newly prepared pieces.">
+              <Panel prominent label={`Review next (${nextReviews.length})`} note="Upcoming and newly prepared pieces.">
                 {nextReviews.map(it => renderReviewRow(it))}
               </Panel>
             )}
             {overdueReviews.length > 0 && (
-              <Panel label={`Review overdue (${overdueReviews.length})`}
-                note="These still need your review. Booked posts show their scheduling status below.">
+              <Panel prominent label={`Review overdue (${overdueReviews.length})`}
+                note="Once reviewed, we’ll schedule undated pieces for the next available posting slots.">
                 {overdueReviews.map(it => renderReviewRow(it, true))}
               </Panel>
             )}

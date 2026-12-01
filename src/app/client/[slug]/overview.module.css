@@ -1,6 +1,6 @@
 /* Kanset workspace overview, on @thedot/design-system tokens.
    Every section is the SAME panel: hairline border, sharp corners, filled with the page cream
-   (not white) so the boxes stay airy. One consistent Eyebrow heading + hairline-divided rows. */
+   (not white) so the boxes stay airy. Prominent review headings, quieter labels elsewhere, and hairline-divided rows. */
 
 .wrap {
   max-width: 1120px;
@@ -61,6 +61,7 @@
   margin-bottom: 24px;
 }
 .panelHead { margin: 0 0 2px; font: inherit; }
+.reviewHeading { margin: 0 0 8px; }
 .panelHead > span { color: var(--dot-grey-accessible, var(--dot-graphite)); }
 
 /* small clarifying line under a panel label (whose action a bucket waits on) */
