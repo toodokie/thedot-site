@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { assetDestination, groupMediaByDestination, usesDestinationGroups } from './media-destinations'
 
-type A = { asset_key: string; channel: 'social' | 'youtube' | 'website'; asset_kind: 'cover' | 'video' | 'document'; option_group?: string | null }
+type A = { asset_key: string; channel: 'social' | 'youtube' | 'tiktok' | 'website'; asset_kind: 'cover' | 'video' | 'document'; option_group?: string | null }
 const a = (asset_key: string, channel: A['channel'], asset_kind: A['asset_kind'], option_group: string | null = null): A =>
   ({ asset_key, channel, asset_kind, option_group })
 
@@ -32,7 +32,7 @@ describe('assetDestination', () => {
   })
   it('names the website and leaves anything unmapped as other, never hidden', () => {
     expect(assetDestination(a('website-cover', 'website', 'cover'), ['squarespace'], new Set())).toBe('website')
-    expect(assetDestination({ asset_key: 'mystery', channel: 'tiktok' as never, asset_kind: 'video' }, PODCAST, new Set())).toBe('other')
+    expect(assetDestination({ asset_key: 'mystery', channel: 'unconfigured-network' as never, asset_kind: 'video' }, PODCAST, new Set())).toBe('other')
   })
 })
 
@@ -47,7 +47,7 @@ describe('groupMediaByDestination', () => {
     ])
   })
   it('puts an unmapped asset in Other files', () => {
-    const groups = groupMediaByDestination([a('x', 'tiktok' as never, 'video')], PODCAST)
+    const groups = groupMediaByDestination([a('x', 'unconfigured-network' as never, 'video')], PODCAST)
     expect(groups).toEqual([{ key: 'other', label: 'Other files', assets: [expect.objectContaining({ asset_key: 'x' })] }])
   })
 })
@@ -62,5 +62,23 @@ describe('usesDestinationGroups', () => {
     expect(usesDestinationGroups([a('v1', 'social', 'video'), a('v2', 'social', 'video')])).toBe(true)
     expect(usesDestinationGroups([a('reel-video', 'social', 'video'), a('c1', 'social', 'cover'), a('c2', 'youtube', 'cover')])).toBe(true)
     expect(usesDestinationGroups([a('c1', 'social', 'cover', 'g'), a('v', 'social', 'video')])).toBe(true)
+  })
+})
+
+describe('TikTok destination assets', () => {
+  it('labels explicit TikTok variants and keeps one shared master across destinations', () => {
+    const shared = a('reel-video', 'social', 'video')
+    const variant = a('tiktok-cover', 'tiktok', 'cover')
+    const groups = groupMediaByDestination([shared, variant], ['instagram', 'facebook', 'tiktok'])
+    expect(groups.find((g) => g.key === 'tiktok')?.assets).toEqual([variant])
+    expect(groups.find((g) => g.key === 'shared-social')).toMatchObject({
+      label: 'Instagram, Facebook, TikTok', assets: [shared],
+    })
+    expect(groups.flatMap((g) => g.assets)).toHaveLength(2)
+    expect(assetDestination(shared, ['tiktok'], new Set())).toBe('tiktok')
+  })
+  it('keeps platform-specific IG and FB exports separate from TikTok', () => {
+    expect(assetDestination(a('reel-ig', 'social', 'video'), ['instagram', 'tiktok'], new Set())).toBe('instagram')
+    expect(assetDestination(a('reel-fb', 'social', 'video'), ['facebook', 'tiktok'], new Set())).toBe('facebook')
   })
 })

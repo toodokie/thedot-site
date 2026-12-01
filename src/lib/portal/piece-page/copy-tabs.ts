@@ -15,7 +15,7 @@ export type CopyTab = { key: string; kind: TabKind; label: string; blocks: Revie
 const ONSCREEN = new Set(['reel-script', 'onscreen-script', 'on-screen-copy', 'on-screen-text', 'video-script',
   'reel-dialogue', 'storyboard'])
 const CAPTION = new Set(['social-caption', 'ig-facebook-caption', 'ig-caption', 'fb-caption', 'instagram-caption',
-  'facebook-caption', 'caption', 'fb-adaptation', 'hashtags'])
+  'facebook-caption', 'caption', 'fb-adaptation', 'ig-adaptation', 'tiktok-adaptation', 'tiktok-caption', 'hashtags'])
 const DOCUMENT = new Set(['linkedin-document-copy', 'document-copy', 'carousel-copy', 'carousel-slides', 'carousel', 'slides'])
 const POST = new Set(['linkedin-caption', 'linkedin-post'])
 const FIRST_COMMENT = new Set(['linkedin-first-comment', 'first-comment'])

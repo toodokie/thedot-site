@@ -176,3 +176,11 @@ describe('shipOverrideReason', () => {
     expect(reason).toContain("Maria's submitted edit was applied verbatim")
   })
 })
+
+it('can reconcile a TikTok permalink without declaring another destination complete', () => {
+  const input = baseInput({ requests: [], item: { ...baseInput().item, platforms: ['instagram', 'tiktok'] },
+    links: [{ destination: 'tiktok', liveUrl: 'https://www.tiktok.com/@kanset/video/7714324333912522753' }] })
+  const plan = planShip(input)
+  expect(plan.publishDestinations).toEqual(['tiktok'])
+  expect(plan.warnings.join(' ')).toContain('instagram')
+})

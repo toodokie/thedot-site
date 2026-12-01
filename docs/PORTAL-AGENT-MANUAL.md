@@ -13,6 +13,10 @@ after that use the table of contents.
 > `~/Kanset/CLAUDE.md`. The two are complementary: this = how the machine is built, that = what
 > we're using it for.
 
+## TikTok implementation, pending production release
+
+[Portal support and release checks](tiktok-portal-support.md) documents migration 0107, shared review assets/captions, independent destination evidence and the existing monthly report. This is feature-branch implementation, not live support or TikTok posting authority. Current AGENTS.md requires a quiet-client check before production release and notes that main merges deploy automatically; that supersedes the older manual-only deployment recipe below.
+
 ---
 
 ## 0. Table of contents

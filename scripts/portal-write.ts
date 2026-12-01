@@ -130,7 +130,7 @@ async function main() {
     const metrics=assertReportMetrics(payload.metrics); const summary=optionalText(payload.summary,'summary',4000)
     assertClientSafeAgencyText({summary})
     rpc='upsert_portal_report_snapshot'; args={p_client_id:null,p_period_start:requiredText(payload.periodStart,'periodStart',10),
-      p_period_end:requiredText(payload.periodEnd,'periodEnd',10),p_platform:stringArray(payload.platform,'platform',['instagram','facebook','youtube','linkedin','website']),
+      p_period_end:requiredText(payload.periodEnd,'periodEnd',10),p_platform:stringArray(payload.platform,'platform',['instagram','facebook','youtube','linkedin','tiktok','website']),
       p_schema_version:integer(payload.schemaVersion ?? 1,'schemaVersion',1),p_metrics:metrics,p_summary:summary,
       p_collected_at:timestamp(payload.collectedAt,'collectedAt'),p_source_type:stringArray(payload.sourceType,'sourceType',['platform_export','platform_ui','manual_calculation']),
       p_source_ref:requiredText(payload.sourceRef,'sourceRef',500),p_source_checksum:requiredText(payload.sourceChecksum ?? sha256(metrics),'sourceChecksum',64),
@@ -297,7 +297,7 @@ async function main() {
     rpc = 'add_content_agency_override_destination'; args = {
       p_content_id: null, p_content_version: externalContentVersion,
       p_destination: stringArray(payload.destination, 'destination',
-        ['instagram', 'facebook', 'youtube', 'linkedin', 'squarespace']),
+        ['instagram', 'facebook', 'youtube', 'linkedin', 'tiktok', 'squarespace']),
       p_reason: reason, p_actor_key: actor, p_idempotency_key: idempotency,
     }
   } else if (command === 'publication-confirm') {
@@ -309,7 +309,7 @@ async function main() {
       contentId: requiredText(payload.contentId, 'contentId', 200),
       contentVersion: integer(payload.contentVersion, 'contentVersion', 1),
       destination: stringArray(payload.destination, 'destination',
-        ['instagram', 'facebook', 'youtube', 'linkedin', 'squarespace']),
+        ['instagram', 'facebook', 'youtube', 'linkedin', 'tiktok', 'squarespace']),
       liveUrl,
       publishedAt: timestamp(payload.publishedAt, 'publishedAt'),
       capturedAt: timestamp(payload.capturedAt ?? new Date().toISOString(), 'capturedAt'),
@@ -334,7 +334,7 @@ async function main() {
       contentId: requiredText(payload.contentId, 'contentId', 200),
       contentVersion: integer(payload.contentVersion, 'contentVersion', 1),
       destination: stringArray(payload.destination, 'destination',
-        ['instagram', 'facebook', 'youtube', 'linkedin', 'squarespace']),
+        ['instagram', 'facebook', 'youtube', 'linkedin', 'tiktok', 'squarespace']),
       scheduledAt: timestamp(payload.scheduledAt, 'scheduledAt'),
       externalUrl,
       externalId,
@@ -454,7 +454,7 @@ async function main() {
       p_content_version: integer(payload.contentVersion, 'contentVersion', 1),
       p_asset_key: requiredText(payload.assetKey, 'assetKey', 64),
       p_label: label,
-      p_channel: stringArray(payload.channel, 'channel', ['social', 'youtube', 'website']),
+      p_channel: stringArray(payload.channel, 'channel', ['social', 'youtube', 'tiktok', 'website']),
       p_asset_kind: stringArray(payload.assetKind, 'assetKind', ['cover', 'video', 'document']),
       p_url: assetUrl,
       p_width_px: integer(payload.widthPx, 'widthPx', 100),

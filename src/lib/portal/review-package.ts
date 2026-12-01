@@ -13,6 +13,8 @@ export type ReviewGroup = {
 
 const SOCIAL_KEYS = new Set([
   'social-caption',
+  'tiktok-adaptation',
+  'tiktok-caption',
   'ig-facebook-caption',
   'ig-caption',
   'fb-caption',
@@ -71,10 +73,11 @@ function isSocial(block: ReviewCopyBlock, platforms: string[]): boolean {
   // A plain "Caption" is social copy unless this is a YouTube-only piece. This keeps
   // older canonical packs readable without forcing a data migration.
   return (key === 'caption' || label === 'caption')
-    && platforms.some((platform) => ['instagram', 'facebook', 'ig', 'fb'].includes(normalized(platform)))
+    && platforms.some((platform) => ['instagram', 'facebook', 'tiktok', 'ig', 'fb'].includes(normalized(platform)))
 }
 
-function socialDescription(blocks: ReviewCopyBlock[]): string {
+function socialDescription(blocks: ReviewCopyBlock[], platforms: string[]): string {
+  if (platforms.some((p) => normalized(p) === 'tiktok')) return 'The shared caption and any labelled platform adaptation belong to this one review decision.'
   const keys = new Set(blocks.map((block) => normalized(block.key)))
   const hasSeparateVariants = (keys.has('ig-caption') || keys.has('instagram-caption'))
     && (keys.has('fb-caption') || keys.has('facebook-caption'))
@@ -118,7 +121,7 @@ export function groupReviewCopy(
     social.length > 0 && {
       id: 'social' as const,
       title: 'Social caption',
-      description: socialDescription(social),
+      description: socialDescription(social, platforms),
       blocks: social,
     },
     linkedin.length > 0 && {

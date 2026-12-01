@@ -72,3 +72,14 @@ describe('groupReviewCopy', () => {
     ])
   })
 })
+
+it('keeps shared caption and TikTok adaptation in one review group', () => {
+  const blocks = [
+    { key: 'social-caption', label: 'Shared caption', body: 'Shared wording' },
+    { key: 'tiktok-adaptation', label: 'TikTok adaptation', body: 'Different ending' },
+  ]
+  const groups = groupReviewCopy(blocks, ['instagram', 'tiktok'])
+  expect(groups).toHaveLength(1)
+  expect(groups[0].id).toBe('social')
+  expect(groups[0].blocks).toEqual(blocks)
+})

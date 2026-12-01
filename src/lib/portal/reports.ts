@@ -1,11 +1,11 @@
 import { createSupabaseServer } from '@/lib/supabase/server'
 import { PortalDataError } from '@/lib/portal/data'
 
-// Reports: the twice-monthly SM performance review, one snapshot PER PLATFORM per period.
+// Reports: the calendar-month SM performance review, one snapshot PER PLATFORM per period.
 // Data is AGENT-FED and free-form (no live API), so the metrics blob is intentionally loose;
 // the page renders it defensively (see reports/page.tsx). This reader stays thin: fetch + order.
 
-export type ReportPlatform = 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'website'
+export type ReportPlatform = 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'tiktok' | 'website'
 
 // A single metric value is EITHER a plain number, OR an object carrying the previous period's
 // value alongside the current one (so the page can show a delta). Anything else is skipped.
@@ -16,7 +16,7 @@ export type TopPage = { page?: string; views?: number | string }
 
 export type ReportRow = {
   id: string
-  period: string // e.g. '2026-07-H1' (first half of July)
+  period: string // e.g. '2026-12'; historical half-month identifiers remain unchanged
   period_start: string
   period_end: string
   platform: ReportPlatform
