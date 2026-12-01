@@ -22,7 +22,7 @@ async function request(path, jwt, body) {
     ...(body ? { body: JSON.stringify(body) } : {}) })
   return { status: response.status, data: await response.json() }
 }
-const ownerRows = await request('/content_with_state?select=id,content_id&content_id=eq.tiktok-jwt-a', token(a))
+const ownerRows = await request('/content_with_state?select=id,content_id,client_id&content_id=eq.tiktok-jwt-a', token(a))
 assert.equal(ownerRows.status, 200)
 assert.equal(ownerRows.data.length, 1)
 const item = ownerRows.data[0].id
@@ -36,8 +36,16 @@ const foreignDecision = await request('/rpc/record_content_decision', token(b), 
 })
 assert.ok(foreignDecision.status >= 400)
 assert.notEqual(foreignDecision.data.code, 'PGRST202', 'The decision RPC must be found before testing its access guard')
-const foreignWrite = await request('/rpc/upsert_portal_report_snapshot', token(b), {})
-assert.ok(foreignWrite.status >= 400)
+const foreignWrite = await request('/rpc/upsert_portal_report_snapshot', token(b), {
+  p_client_id: ownerRows.data[0].client_id, p_period_start: '2026-12-01',
+  p_period_end: '2026-12-31', p_platform: 'tiktok', p_schema_version: 1,
+  p_metrics: { views: { value: 12 } }, p_summary: 'Synthetic report.',
+  p_collected_at: '2027-01-01T12:00:00Z', p_source_type: 'platform_ui',
+  p_source_ref: 'private:jwt-test', p_source_checksum: 'a'.repeat(64),
+  p_actor_key: 'thedot-admin', p_idempotency_key: 'tiktok-jwt-forbidden-report',
+})
+assert.equal(foreignWrite.status, 403)
+assert.equal(foreignWrite.data.code, '42501', 'A full-signature request must be refused by privileges')
 const ownerDecision = await request('/rpc/record_content_decision', token(a), {
   p_content_id: item, p_content_version: 1, p_decision: 'approved', p_note: null,
 })
