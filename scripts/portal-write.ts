@@ -5,7 +5,7 @@ import { renderStatusGatesBlock } from '../src/lib/portal/gates'
 import { loadAgencyStagePiece } from '../src/lib/portal/gates-loader'
 import { patchStatusGatesBlock } from '../src/lib/portal/status-gates-pack'
 import {
-  assertClientSafeAgencyText, assertReportMetrics, assertReviewedHttpsUrl,
+  assertClientSafeAgencyText, assertReportMetrics, assertReviewedHttpsUrl, assertProviderEvidenceUrl,
   optionalText, requiredText, sha256,
 } from '../src/lib/portal/agency-write'
 import { parseProposalBlocks } from '../src/lib/portal/proposals'
@@ -301,7 +301,7 @@ async function main() {
       p_reason: reason, p_actor_key: actor, p_idempotency_key: idempotency,
     }
   } else if (command === 'publication-confirm') {
-    const liveUrl = assertReviewedHttpsUrl(payload.liveUrl)
+    const liveUrl = assertProviderEvidenceUrl(payload.liveUrl, payload.destination, 'live')
     const observedTitle = optionalText(payload.observedTitle, 'observedTitle', 300)
     const verificationNote = optionalText(payload.verificationNote, 'verificationNote', 2000)
     assertClientSafeAgencyText({ observedTitle, verificationNote })
@@ -325,7 +325,7 @@ async function main() {
     rpc = 'record_publication_observation'
     args = {}
   } else if (command === 'schedule-confirm') {
-    const externalUrl = payload.externalUrl == null ? null : assertReviewedHttpsUrl(payload.externalUrl)
+    const externalUrl = payload.externalUrl == null ? null : assertProviderEvidenceUrl(payload.externalUrl, payload.destination, 'schedule')
     const externalId = optionalText(payload.externalId, 'externalId', 500)
     if (externalId !== null && !/^[A-Za-z0-9._:-]+$/.test(externalId)) {
       throw new Error('externalId contains unsupported characters')
