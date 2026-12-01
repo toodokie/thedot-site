@@ -38,6 +38,19 @@ export function assertReviewedHttpsUrl(value: unknown): string {
   return text
 }
 
+// Provider evidence is narrower than general client-visible links. Keep TikTok's purpose
+// boundary aligned with migration0107 without widening the content/citation host policy.
+export function assertProviderEvidenceUrl(value: unknown, destination: unknown, purpose: 'live' | 'schedule'): string {
+  if (destination !== 'tiktok') return assertReviewedHttpsUrl(value)
+  const text = requiredText(value, 'url', 2048)
+  const valid = purpose === 'live'
+    ? /^https:\/\/(www\.)?tiktok\.com\/@[A-Za-z0-9._]+\/video\/[0-9]{10,25}([?#][^\s\x00-\x1f\x7f]*)?$/.test(text)
+    : /^https:\/\/(www\.)?tiktok\.com\/(tiktokstudio|creator-center)(\/[^\s\x00-\x1f\x7f]*)?(\?[^\s\x00-\x1f\x7f]*)?$/.test(text)
+      || /^https:\/\/business\.tiktok\.com\/[^\s\x00-\x1f\x7f]*$/.test(text)
+  if (!valid || /[\s\x00-\x1f\x7f]/.test(text)) throw new Error('url must be a canonical TikTok video or the correct scheduling page')
+  return text
+}
+
 export function assertReportMetrics(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new Error('metrics must be an object')

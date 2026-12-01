@@ -6,7 +6,7 @@ import SuggestEditForm from './SuggestEditForm'
 const panel: CSSProperties = { marginBottom: 28, padding: 20, border: '1px solid var(--dot-hairline)', background: 'var(--dot-cream)' }
 const assetCard: CSSProperties = { padding: '16px 0', borderTop: '1px solid var(--dot-hairline)' }
 const CHANNEL_LABEL: Record<ReviewAsset['channel'], string> = {
-  social: 'Instagram and Facebook', youtube: 'YouTube', website: 'Website',
+  social: 'Social media', youtube: 'YouTube', tiktok: 'TikTok', website: 'Website',
 }
 
 function captionLabel(asset: ReviewAsset): string | null {
@@ -16,7 +16,7 @@ function captionLabel(asset: ReviewAsset): string | null {
 }
 
 export default function ReviewAssets({ assets, canRequest }: { assets: ReviewAsset[]; canRequest: boolean }) {
-  const channels = (['social', 'youtube', 'website'] as const)
+  const channels = (['social', 'youtube', 'tiktok', 'website'] as const)
     .map((channel) => ({ channel, assets: assets.filter((asset) => asset.channel === channel) }))
     .filter((group) => group.assets.length > 0)
   return <section id="review-assets" aria-labelledby="review-assets-heading" style={panel}>

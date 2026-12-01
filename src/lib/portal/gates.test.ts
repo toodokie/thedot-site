@@ -231,7 +231,7 @@ describe('deriveContentStage', () => {
   })
 
   it('surfaces unsupported platform mappings instead of silently stalling', () => {
-    expect(deriveContentStage(piece({ platforms: [], exceptions: [{ kind: 'unsupported_destination', note: 'tiktok' }] })).stage)
+    expect(deriveContentStage(piece({ platforms: [], exceptions: [{ kind: 'unsupported_destination', note: 'unconfigured-network' }] })).stage)
       .toBe('needs_platform_mapping')
   })
 })
@@ -673,6 +673,7 @@ describe('canonicalScheduleDestination (mirror of the SQL mapping)', () => {
       ['YouTube Shorts', 'youtube'], // case + trim insensitive, like lower(btrim())
       ['  facebook  ', 'facebook'],
       ['linkedin', 'linkedin'],
+      ['tiktok', 'tiktok'],
       ['Linked In', 'linkedin'],
       ['website', 'squarespace'],
       ['blog', 'squarespace'],
@@ -707,25 +708,25 @@ describe('canonicalScheduleDestination (mirror of the SQL mapping)', () => {
   // Codex round-4 blocker: an UNKNOWN platform returns null (like the SQL), never a
   // passthrough, so it can never invent a phantom destination the SQL would not schedule.
   it('an unsupported platform canonicalizes to null, not a passthrough', () => {
-    expect(canonicalScheduleDestination('tiktok')).toBeNull()
+    expect(canonicalScheduleDestination('unconfigured-network')).toBeNull()
     expect(canonicalScheduleDestination('!!garbage!!')).toBeNull()
     expect(canonicalScheduleDestination('')).toBeNull()
   })
 
   it('canonicalDestinations drops unknown platforms (zero phantom destinations)', () => {
-    expect(canonicalDestinations(['tiktok'])).toEqual([])
+    expect(canonicalDestinations(['unconfigured-network'])).toEqual([])
     expect(canonicalDestinations(['!!garbage!!', 'nowhere'])).toEqual([])
     // supported survive, unsupported drop, order + distinctness preserved
-    expect(canonicalDestinations(['instagram', 'tiktok', 'youtube_shorts', 'linkedin']))
+    expect(canonicalDestinations(['instagram', 'unconfigured-network', 'youtube_shorts', 'linkedin']))
       .toEqual(['instagram', 'youtube', 'linkedin'])
   })
 
   it('a piece whose platforms canonicalize to an empty set derives + tasks without crashing', () => {
-    // tiktok-only piece: no supported destinations, so no per-destination gates 7-9. The
+    // unknown-only piece: no supported destinations, so no per-destination gates 7-9. The
     // stage derives from decision/production gates alone; My Tasks surfaces the open
-    // production gate, never a phantom "scheduled:tiktok".
+    // production gate, never a phantom "scheduled:unconfigured-network".
     const p = piece({
-      platforms: canonicalDestinations(['tiktok']),
+      platforms: canonicalDestinations(['unconfigured-network']),
       gates: [gate('design_built', 'open')],
     })
     expect(p.platforms).toEqual([])
@@ -792,5 +793,22 @@ describe('selectCurrentDecision tie-break', () => {
 
   it('no decisions -> null', () => {
     expect(selectCurrentDecision([])).toBeNull()
+  })
+})
+
+describe('TikTok remains an independent destination', () => {
+  it('keeps TikTok pending when the other platform is live', () => {
+    const p = piece({ platforms: canonicalDestinations(['instagram', 'TikTok']),
+      dests: [dest('instagram', { publicationStatus: 'live', verified: true })] })
+    expect(deriveContentStage(p).stage).not.toBe('done')
+    expect(renderStatusGatesBlock(p, '2026-12-01')).toContain('tiktok')
+    const complete = { ...p, dests: [...p.dests,
+      dest('tiktok', { publicationStatus: 'live', verified: true })] }
+    expect(deriveContentStage(complete).stage).toBe('done')
+  })
+  it('does not treat a TikTok booking as live evidence', () => {
+    const p = piece({ platforms: ['tiktok'], dests: [dest('tiktok', { scheduleStatus: 'scheduled' })] })
+    expect(deriveContentStage(p).stage).toBe('scheduled')
+    expect(resolveNineGates(p).find((g) => g.dest === 'tiktok' && g.key === 'posted')?.state).not.toBe('done')
   })
 })

@@ -3595,14 +3595,14 @@ async function main(): Promise<void> {
 
       // PG9 (Codex round-3 blocker, extended round 4): the loader canonicalizes raw
       // frontmatter platforms to the schedule/publication destination vocabulary. Synced
-      // with alias platforms (youtube_shorts + website), LinkedIn, AND an UNSUPPORTED one (tiktok),
+      // with alias platforms (youtube_shorts + website), LinkedIn, AND an UNSUPPORTED one (unconfigured-network),
       // the loaded StagePiece must carry only the canonical SUPPORTED destinations
       // (instagram + youtube + linkedin + squarespace) that content_schedule_targets /
       // content_publication_targets are stored under: the alias collapses correctly and
-      // tiktok is DROPPED (no phantom destination). Also carries the tenant name (fix 2).
+      // unconfigured-network is DROPPED (no phantom destination). Also carries the tenant name (fix 2).
       const canonSync = await sync([snapshot(bClientId, 'rls-canon-piece', 1,
         'Canonicalization piece', 'body', 'main',
-        { platforms: ['instagram', 'youtube_shorts', 'linkedin', 'tiktok', 'website'] })])
+        { platforms: ['instagram', 'youtube_shorts', 'linkedin', 'unconfigured-network', 'website'] })])
       const canonPiece = canonSync[0]?.item_id
         ? await loadAgencyStagePiece(admin, bClientId, 'rls-canon-piece') : null
       const canonNine = canonPiece ? renderStatusGatesBlock(canonPiece, '2026-07-21') : ''
@@ -3610,9 +3610,9 @@ async function main(): Promise<void> {
         canonPiece !== null
           && JSON.stringify(canonPiece.platforms) === JSON.stringify(['instagram', 'youtube', 'linkedin', 'squarespace'])
           && canonPiece.dests.every((d) => ['instagram', 'youtube', 'linkedin', 'squarespace'].includes(d.destination))
-          && !canonNine.includes('tiktok') // no phantom tiktok gate line
+          && !canonNine.includes('unconfigured-network') // no phantom unconfigured-network gate line
           && canonPiece.clientName === 'RLS Test Co',
-        `platforms=${JSON.stringify(canonPiece?.platforms)} tiktok=${canonNine.includes('tiktok')} client=${canonPiece?.clientName}`)
+        `platforms=${JSON.stringify(canonPiece?.platforms)} unconfigured-network=${canonNine.includes('unconfigured-network')} client=${canonPiece?.clientName}`)
     }
 
     console.log('\n--- 0029 selected-idea identity lifecycle ---')

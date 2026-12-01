@@ -9,7 +9,7 @@
 // posting, so the record becomes a by-product of shipping. It performs no IO: the caller reads
 // the portal and canonical file, and executes the returned steps with the audited commands.
 
-export type ShipDestination = 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'squarespace'
+export type ShipDestination = 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'tiktok' | 'squarespace'
 
 export type ShipRequest = {
   id: string

@@ -124,3 +124,10 @@ describe('primaryPreview fallback', () => {
     expect(primaryPreview('vertical', [wide])?.id).toBe('wide')
   })
 })
+
+it('keeps the shared caption and substantive TikTok adaptation visible together', () => {
+  const caption = block('social-caption', 'Shared caption', 'Original shared wording')
+  const adaptation = block('tiktok-adaptation', 'TikTok adaptation', 'Different TikTok ending')
+  const tabs = buildCopyTabs('vertical', [caption, adaptation], [])
+  expect(tabs.find((tab) => tab.kind === 'caption')?.blocks).toEqual([caption, adaptation])
+})

@@ -35,3 +35,10 @@ describe('ReviewAssets visual edits', () => {
     expect(screen.queryByRole('button', { name: 'Request a change' })).not.toBeInTheDocument()
   })
 })
+
+it('shows a TikTok review asset on the legacy page instead of dropping its channel', () => {
+  render(<ReviewAssets assets={[{ ...asset, id: 'tt-cover', asset_key: 'tiktok-cover',
+    label: 'TikTok cover', channel: 'tiktok' }]} canRequest={false} />)
+  expect(screen.getByRole('heading', { name: 'TikTok', exact: true })).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Open TikTok cover' })).toBeVisible()
+})

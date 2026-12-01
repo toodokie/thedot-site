@@ -88,7 +88,7 @@ export type StagePiece = {
 // the schedule/publication targets are stored under, or a complete youtube_shorts /
 // website / blog destination reads as unscheduled. An UNKNOWN platform returns NULL
 // exactly as the SQL does (Codex round-4 blocker): a passthrough would invent a phantom
-// destination (e.g. tiktok) with perpetual gate tasks that the SQL never schedules. A
+// destination (e.g. unconfigured-network) with perpetual gate tasks that the SQL never schedules. A
 // released piece can never carry an unmapped platform (portal_ensure_schedule_targets
 // raises on one); a draft's unmapped platform simply has no target lane and is dropped.
 // Keep this in lockstep with 0008.
@@ -100,6 +100,7 @@ const SCHEDULE_DESTINATION_MAP: Record<string, string> = {
   youtube_shorts: 'youtube',
   'youtube-shorts': 'youtube',
   linkedin: 'linkedin',
+  tiktok: 'tiktok',
   'linked in': 'linkedin',
   squarespace: 'squarespace',
   website: 'squarespace',

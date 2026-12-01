@@ -5,7 +5,7 @@ export type ReviewAsset = {
   content_version: number
   asset_key: string
   label: string
-  channel: 'social' | 'youtube' | 'website'
+  channel: 'social' | 'youtube' | 'tiktok' | 'website'
   asset_kind: 'cover' | 'video' | 'document'
   url: string
   width_px: number

@@ -29,7 +29,7 @@ const key = process.env.SUPABASE_SERVICE_ROLE_KEY
 if (!url || !key) throw new Error('Missing Supabase server environment')
 const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
 
-const DESTINATIONS: ShipDestination[] = ['instagram', 'facebook', 'youtube', 'linkedin', 'squarespace']
+const DESTINATIONS: ShipDestination[] = ['instagram', 'facebook', 'youtube', 'linkedin', 'tiktok', 'squarespace']
 
 function run(args: string[]): string {
   return execFileSync('pnpm', ['exec', 'tsx', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })
