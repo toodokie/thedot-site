@@ -16,7 +16,7 @@ export default async function NovemberReportPreview({ searchParams }: { searchPa
   const detail = (await searchParams).view === 'report'
   return <>
     <aside className={styles.notice} aria-label="Agency preview">
-      <p><strong>November draft for Anastasia.</strong> Private agency preview. Not released to Maria. LinkedIn analytics, review-history reconciliation and prior-test follow-through remain open.</p>
+      <p><strong>November draft for Anastasia.</strong> Private agency preview. Not released to Maria. LinkedIn analytics are included. Review-history reconciliation and prior-test follow-through remain open.</p>
       <nav className={styles.nav} aria-label="Preview pages">
         <Link href={base} aria-current={!detail ? 'page' : undefined}>Reports page</Link>
         <Link href={`${base}?view=report`} aria-current={detail ? 'page' : undefined}>November report</Link>
