@@ -24,3 +24,11 @@
 @media (max-width: 760px) {
   .publishingContext { grid-template-columns: 1fr; gap: 18px; }
 }
+
+.comparisonGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.comparisonMetrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.comparisonMetrics > div { min-width: 0; }
+@media (max-width: 650px) {
+  .comparisonGrid { grid-template-columns: 1fr; }
+  .comparisonMetrics { gap: 16px; }
+}

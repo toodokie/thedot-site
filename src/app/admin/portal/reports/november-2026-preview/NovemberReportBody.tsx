@@ -17,6 +17,12 @@ const channels = [
   { name: 'LinkedIn', rows: [['Content clicks', '136', '28'], ['Page views', '88', '35'], ['Unique visitors', '21', '16']], note: '7 public interactions and 2 net new followers. The custom button received no clicks.' },
   { name: 'Website', rows: [['Visits', '472', '596'], ['Form submissions', '10', '9'], ['Site button clicks', '16', '27']], note: 'Forms are site-wide submissions, not verified consultations or social-attributed leads.' },
 ]
+const septemberComparison = [
+  { platform: 'Instagram', posts: '26 → 16', postDrop: '-38.5%', viewing: '3,723 → 2,840', viewDrop: '-23.7%', measure: 'Views' },
+  { platform: 'Facebook', posts: '26 → 16', postDrop: '-38.5%', viewing: '6,604 → 2,665', viewDrop: '-59.6%', measure: 'Views' },
+  { platform: 'YouTube', posts: '25 → 16', postDrop: '-36.0%', viewing: '2,804 → 1,366', viewDrop: '-51.3%', measure: 'Views' },
+  { platform: 'LinkedIn', posts: '5 → 3', postDrop: '-40.0%', viewing: '496 → 368', viewDrop: '-25.8%', measure: 'Impressions' },
+]
 const audienceGrowth = [
   ['Instagram', '+4', '8 follows · 4 unfollows'],
   ['Facebook', '+3', '5 follows · 2 unfollows'],
@@ -97,6 +103,20 @@ export default function NovemberReportBody() { return (<article className={`${st
       <p className={styles.channelNote}>{channel.note}</p>
     </article>)}
   </div>
+</section>
+<section className={styles.section} aria-labelledby="nov-september-comparison">
+  <h2 id="nov-september-comparison">September → November · posts versus viewing</h2>
+  <p className={styles.pathIntro}>Why compare with September? October had 2 personal Shorts that supplied 44% of YouTube views, and posting slowed in the final week. Those features make October an unusual comparison month. September provides an additional full-month reference for the drop in publishing and viewing; the October comparison remains above. Both September and November have 30 days.</p>
+  <div className={nov.comparisonGrid}>
+    {septemberComparison.map(item => <article className={styles.channelCard} key={item.platform}>
+      <header className={styles.channelHead}><strong>{item.platform}</strong></header>
+      <div className={nov.comparisonMetrics}>
+        <div><span className={styles.metricLabel}>Posts</span><span className={styles.metricValues}><strong>{item.postDrop}</strong></span><span className={styles.neutral}>{item.posts}</span></div>
+        <div><span className={styles.metricLabel}>{item.measure}</span><span className={styles.metricValues}><strong>{item.viewDrop}</strong></span><span className={styles.neutral}>{item.viewing}</span></div>
+      </div>
+    </article>)}
+  </div>
+  <p className={nov.note}>Instagram and LinkedIn viewing fell less than publishing volume. Facebook and YouTube viewing fell more. Counts cover feed posts on Instagram and Facebook, all published YouTube videos, and LinkedIn company posts. Stories are excluded. Viewing totals include older content, so this comparison provides context rather than measuring individual post performance.</p>
 </section>
 <section className={styles.section} aria-labelledby="nov-growth">
   <h2 id="nov-growth">Follower and subscriber growth</h2>
