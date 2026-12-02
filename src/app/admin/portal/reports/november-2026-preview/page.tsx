@@ -26,6 +26,6 @@ export default async function NovemberReportPreview({ searchParams }: { searchPa
     {detail ? <NovemberReportBody /> : <ReportsView slug="kanset" rows={novemberSnapshots}
       comparisonLabel={comparisonLabel} measurementNotes={measurementNotes}
       latestMetricLabels={{ youtube: { subscribers_gained: 'Net new subscribers', avg_view_duration_seconds: 'Watch time per view (seconds)' } }}
-      backHref="/admin/portal/reports" featured={{month: 'November 2026', href: `${base}?view=report`, description: 'Fewer posts and a narrower mix coincided with lower social viewing. Website visits grew. Private draft pending completion.'}} />}
+      backHref="/admin/portal/reports" featured={{month: 'November 2026', href: `${base}?view=report`, description: 'Social views fell. Full episodes and website visits grew. Private draft pending completion.'}} />}
   </>
 }
