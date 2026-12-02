@@ -3,7 +3,7 @@ import oct from '@/app/client/[slug]/reports/october-2026/october.module.css'
 import nov from './november.module.css'
 import sept from '@/app/client/[slug]/reports/september-2026/september.module.css'
 
-// Shared body for the private preview; no client route exists until owner approval.
+// Shared report body used by the client route and private agency preview.
 const headlineMetrics = [
   ['Instagram views', '4,102', '2,840', '-31%'],
   ['Facebook views', '5,203', '2,665', '-49%'],
@@ -30,7 +30,8 @@ const audienceGrowth = [
   ['LinkedIn', '+2', 'Net new followers'],
 ]
 
-export default function NovemberReportBody() { return (<article className={`${styles.page} ${oct.wide} ${sept.lists} ${nov.report}`}>
+export default function NovemberReportBody({ strategyHref, backHref }: { strategyHref?: string; backHref?: string }) { return (<article className={`${styles.page} ${oct.wide} ${sept.lists} ${nov.report}`}>
+{backHref && <nav className={styles.back} aria-label="Report navigation"><a href={backHref}>← Performance reports</a></nav>}
 <header className={styles.masthead}>
 <span>Kanset Immigration Services</span>
 <span>Performance · November 2026</span>
@@ -141,7 +142,7 @@ export default function NovemberReportBody() { return (<article className={`${st
 <section className={styles.section}>
 <h2>October showed the value of both graphics and personal stories</h2>
 <p>9 graphic videos supplied <strong>1,117 YouTube views, 25% of October channel viewing</strong>. Maria’s 2 personal Shorts supplied <strong>1,967 views, 44%</strong>. These personal stories were October’s standout contributors.</p>
-<p>Those same two personal clips received only 14 views combined in November. Their October distribution spikes did not repeat. Graphics made a material contribution, but their absence cannot explain the entire November decline.</p>
+<p>Those same 2 personal clips received only 14 views combined in November. Their October distribution spikes did not repeat. Graphics made a material contribution, but their absence cannot explain the entire November decline.</p>
 <h3>Timely information can bring discovery. Conversations can build familiarity.</h3>
 <p>News and practical updates give people a reason to discover Kanset when they need an answer. Personal stories and conversations can help that audience get to know the people behind the advice. A timely filmed answer can also bring discovery: topic and format are separate choices.</p>
 <p>Our working hypothesis is that the two approaches complement each other. We should measure new viewers alongside follows, returning viewers and inquiries to see whether discovery becomes sustained audience growth.</p>
@@ -168,8 +169,9 @@ export default function NovemberReportBody() { return (<article className={`${st
 <strong>Selected December action:</strong> measure the Tuesday/Thursday Stories trial separately from feed posts.</li>
 </ul>
 </section>
+{strategyHref && <section className={styles.section}><h2>Next steps</h2><p><a href={strategyHref}>Read the updated Strategy page →</a></p></section>}
 <footer className={styles.footer}>
 <h2>Measurement notes</h2>
-<p>LinkedIn November content, visitor and follower-change metrics were collected from the authorized Safari admin session. A comparable all-content views total was not available. Exact month-end follower totals and comparable fixed-age post results are still pending. October YouTube format detail has a six-view gap against the channel total. This preview is incomplete while review-history reconciliation and prior-test follow-through remain open.</p>
+<p>LinkedIn November content, visitor and follower-change metrics were collected from the authorized Safari admin session. A comparable all-content views total was not available. Exact month-end follower totals and comparable fixed-age post results are still pending. October YouTube format detail has a 6-view gap against the channel total.</p>
 </footer>
 </article>) }
