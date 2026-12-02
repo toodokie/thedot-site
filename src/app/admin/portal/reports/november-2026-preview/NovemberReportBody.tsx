@@ -11,10 +11,10 @@ const headlineMetrics = [
   ['LinkedIn impressions', '686', '368', '-46%'],
 ]
 const channels = [
-  { name: 'Instagram', rows: [['Viewers', '1,353', '907'], ['Interactions', '249', '163'], ['Profile visits', '88', '49']], note: 'November: eight follows and four unfollows, a net gain of four.' },
-  { name: 'Facebook', rows: [['Viewers', '2,809', '1,162'], ['Interactions', '139', '77'], ['Messaging contacts', '1', '1']], note: 'November: five follows and two unfollows, a net gain of three.' },
+  { name: 'Instagram', rows: [['Viewers', '1,353', '907'], ['Interactions', '249', '163'], ['Profile visits', '88', '49']], note: 'November: 8 follows and 4 unfollows, a net gain of 4.' },
+  { name: 'Facebook', rows: [['Viewers', '2,809', '1,162'], ['Interactions', '139', '77'], ['Messaging contacts', '1', '1']], note: 'November: 5 follows and 2 unfollows, a net gain of 3.' },
   { name: 'YouTube', rows: [['Full-video views', '221', '369'], ['Hours watched', '18.3', '11.2'], ['Net new subscribers', '4', '2']], note: 'Full-video views rose 67% and supplied 72% of November watch time.' },
-  { name: 'LinkedIn', rows: [['Content clicks', '136', '28'], ['Page views', '88', '35'], ['Unique visitors', '21', '16']], note: 'Seven public interactions and two net new followers. The custom button received no clicks.' },
+  { name: 'LinkedIn', rows: [['Content clicks', '136', '28'], ['Page views', '88', '35'], ['Unique visitors', '21', '16']], note: '7 public interactions and 2 net new followers. The custom button received no clicks.' },
   { name: 'Website', rows: [['Visits', '472', '596'], ['Form submissions', '10', '9'], ['Site button clicks', '16', '27']], note: 'Forms are site-wide submissions, not verified consultations or social-attributed leads.' },
 ]
 const audienceGrowth = [
@@ -89,7 +89,7 @@ export default function NovemberReportBody() { return (<article className={`${st
 </section>
 <section className={styles.section} aria-labelledby="nov-growth">
   <h2 id="nov-growth">Follower and subscriber growth</h2>
-  <p className={styles.pathIntro}>All four social platforms added followers or subscribers in November, after allowing for unfollows and unsubscribes.</p>
+  <p className={styles.pathIntro}>All 4 social platforms added followers or subscribers in November, after allowing for unfollows and unsubscribes.</p>
   <div className={styles.metricGrid}>
     {audienceGrowth.map(([platform, net, detail]) => <div className={styles.metricCell} key={platform}>
       <span className={styles.metricLabel}>{platform}</span>
@@ -104,12 +104,12 @@ export default function NovemberReportBody() { return (<article className={`${st
 </section>
 <section className={styles.section}>
 <h2>What changed in publishing</h2>
-<p>Each Meta platform had 16 feed posts in November, compared with 22 in October, a 27% reduction. Filmed posts rose from 11 to 15. Animated graphic Reels fell from nine to zero; static/carousel posts fell from two to one.</p>
+<p>Each Meta platform had 16 feed posts in November, compared with 22 in October, a 27% reduction. Filmed posts rose from 11 to 15. Animated graphic Reels fell from 9 to 0; static/carousel posts fell from 2 to 1.</p>
 <p>The reduced mix coincided with lower viewing and a smaller audience. This is an early warning that the current operation may offer fewer opportunities for discovery. The figures cannot isolate how much of the decline came from publishing volume, subject mix or October’s exceptional personal clips.</p>
 </section>
 <section className={styles.section}>
 <h2>October showed the value of both graphics and personal stories</h2>
-<p>Nine graphic videos supplied <strong>1,117 YouTube views, 25% of October channel viewing</strong>. Maria’s two personal Shorts supplied <strong>1,967 views, 44%</strong>. These personal stories were October’s standout contributors.</p>
+<p>9 graphic videos supplied <strong>1,117 YouTube views, 25% of October channel viewing</strong>. Maria’s 2 personal Shorts supplied <strong>1,967 views, 44%</strong>. These personal stories were October’s standout contributors.</p>
 <p>Those same two personal clips received only 14 views combined in November. Their October distribution spikes did not repeat. Graphics made a material contribution, but their absence cannot explain the entire November decline.</p>
 <h3>Timely information can bring discovery. Conversations can build familiarity.</h3>
 <p>News and practical updates give people a reason to discover Kanset when they need an answer. Personal stories and conversations can help that audience get to know the people behind the advice. A timely filmed answer can also bring discovery: topic and format are separate choices.</p>
@@ -117,13 +117,13 @@ export default function NovemberReportBody() { return (<article className={`${st
 </section>
 <section className={styles.section}>
 <h2>Website growth had two different patterns</h2>
-<p>The strongest website week was November 1–7, with <strong>242 visits, 41% of the monthly total</strong>. Interest surrounding the early-November Express Entry changes is a possible explanation. Of that week’s visits, 202 were labelled Direct, 34 Search, three Social and three Referral. Daily traffic and landing pages are needed to test the connection to November 3.</p>
-<p>Social referrals were concentrated later: <strong>18 of November’s 29 visits from social occurred November 22–28</strong>. Across the month, Facebook supplied 22, Instagram four, YouTube two and LinkedIn one. These are visits, not distinct people or confirmed bookings.</p>
+<p>The strongest website week was November 1–7, with <strong>242 visits, 41% of the monthly total</strong>. Interest surrounding the early-November Express Entry changes is a possible explanation. Of that week’s visits, 202 were labelled Direct, 34 Search, 3 Social and 3 Referral. Daily traffic and landing pages are needed to test the connection to November 3.</p>
+<p>Social referrals were concentrated later: <strong>18 of November’s 29 visits from social occurred November 22–28</strong>. Across the month, Facebook supplied 22, Instagram 4, YouTube 2 and LinkedIn 1. These are visits, not distinct people or confirmed bookings.</p>
 </section>
 <section className={styles.section}>
 <h2>LinkedIn: fewer impressions and content clicks</h2>
 <p>LinkedIn recorded <strong>368 impressions, compared with 686 in October</strong>, a 46% decline. Content clicks fell from 136 to 28, a 79% decline. The Page received 35 views from 16 unique visitors, compared with 88 views and 21 unique visitors in October.</p>
-<p>Five reactions and two comments made seven public interactions, compared with six in October. There were no reposts. Net follower growth was two, compared with zero, and the custom button received no clicks in either month.</p>
+<p>5 reactions and 2 comments made 7 public interactions, compared with 6 in October. There were no reposts. Net follower growth was 2, compared with 0, and the custom button received no clicks in either month.</p>
 <p>These are calendar-month results from LinkedIn analytics. Content clicks include interactions with the post itself and do not establish website visits or inquiries. The current follower total of 1,775 was captured in December and is not presented as the November month-end total.</p>
 </section>
 <section className={styles.section}>
