@@ -53,6 +53,17 @@ export default function NovemberReportBody() { return (<article className={`${st
 <section className={styles.section} aria-labelledby="nov-channels">
   <h2 id="nov-channels">Your channels · October → November</h2>
   <p className={styles.pathIntro}>Each pair reads October → November: October 1–31 and November 1–30, 2026. The totals include activity on older posts and videos. November has one fewer day.</p>
+  <aside className={nov.publishingContext} aria-label="Publishing context for the channel comparison">
+    <div>
+      <h3>A smaller publishing programme</h3>
+      <span className={styles.metricLabel}>Feed posts per Instagram / Facebook account</span>
+      <span className={styles.metricValues}><span className={styles.before}>22</span><span aria-hidden="true">→</span><strong>16</strong><span className={nov.volumeChange}>-27%</span></span>
+    </div>
+    <div className={nov.mix}>
+      <p><strong>The mix changed too.</strong> Filmed posts: 11 → 15. Animated graphic Reels: 9 → 0. Static/carousel posts: 2 → 1.</p>
+      <p className={nov.note}>The view totals below cover a smaller publishing programme. Lower monthly totals alone do not show whether individual posts performed worse. These posting counts apply to Instagram and Facebook.</p>
+    </div>
+  </aside>
   <div className={styles.metricGrid}>
     {headlineMetrics.map(([label, before, after, change]) => <div className={styles.metricCell} key={label}>
       <span className={styles.metricLabel}>{label}</span>
