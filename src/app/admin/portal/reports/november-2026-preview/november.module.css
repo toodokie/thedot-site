@@ -1,0 +1,8 @@
+.report > section > p { max-width: 76ch; font-size: 0.94rem; }
+.report .note {
+  max-width: 80ch;
+  margin: 16px 0 0;
+  font-size: 0.84rem;
+  color: var(--report-muted);
+  line-height: 1.55;
+}
