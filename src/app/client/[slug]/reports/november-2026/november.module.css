@@ -1,0 +1,34 @@
+.report > section > p { max-width: 76ch; font-size: 0.94rem; }
+.report .note {
+  max-width: 80ch;
+  margin: 16px 0 0;
+  font-size: 0.84rem;
+  color: var(--report-muted);
+  line-height: 1.55;
+}
+
+.publishingContext {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 24px;
+  margin-block: 0 20px;
+  padding: 22px;
+  border: 1px solid var(--report-rule);
+  border-left: 4px solid var(--report-river);
+  background: var(--report-panel);
+}
+.publishingContext h3 { margin-bottom: 16px; }
+.publishingContext p { margin: 0; font-size: 0.88rem; }
+.publishingContext .note { margin-top: 10px; font-size: 0.8rem; }
+.volumeChange { color: var(--report-muted); font-size: 0.85rem; font-weight: 700; }
+@media (max-width: 760px) {
+  .publishingContext { grid-template-columns: 1fr; gap: 18px; }
+}
+
+.comparisonGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.comparisonMetrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.comparisonMetrics > div { min-width: 0; }
+@media (max-width: 650px) {
+  .comparisonGrid { grid-template-columns: 1fr; }
+  .comparisonMetrics { gap: 16px; }
+}
