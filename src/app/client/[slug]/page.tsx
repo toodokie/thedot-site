@@ -117,7 +117,7 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
   ).ready)
   const copyOnlyIds = new Set(copyReady.map((item) => item.id))
   const todayIso = torontoTodayIso()
-  const { next: nextReviews, overdue: overdueReviews } = groupReviewQueue(reviewCandidates, slug, todayIso)
+  const { next: nextReviews, overdue: overdueReviews, guidance: guidanceItems } = groupReviewQueue(reviewCandidates, slug, todayIso)
   const reReviewByContentId = new Map(items.flatMap((item) => {
     const context = reReviewContext(item.version, item.state, item.current_decision,
       requests.filter((request) => request.content_id === item.id))
@@ -157,9 +157,9 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
   for (const message of proposalMessages) {
     if (message.author_type === 'anastasia') latestProposalReply.set(message.proposal_id, message)
   }
-  const reviewCount = reviewCandidates.length
+  const reviewCount = nextReviews.length + overdueReviews.length
   const otherDecisionCount = openPlans.length + awaitingProposals.length
-  const approvalCount = reviewCount + otherDecisionCount
+  const approvalCount = reviewCount + otherDecisionCount + guidanceItems.length
   const renderReviewRow = (it: ContentRowType, overdue = false) => {
     const reReview = reReviewByContentId.get(it.id)
     const timing = overdue ? null : getPlannedReviewTiming(it.planned_date, todayIso)
@@ -240,6 +240,12 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
             {reviewCount === 0 && (
               <Panel label="Content reviews">
                 <div className={styles.emptyRow}><Text size="md" tone="graphite">No pieces are waiting on your review right now.</Text></div>
+              </Panel>
+            )}
+            {guidanceItems.length > 0 && (
+              <Panel prominent label={`Awaiting guidance (${guidanceItems.length})`}
+                note="Your professional input is needed before these posts can be prepared for review.">
+                {guidanceItems.map(it => renderReviewRow(it))}
               </Panel>
             )}
             {otherDecisionCount > 0 && <Panel label={`Plans and requests (${otherDecisionCount})`}>
