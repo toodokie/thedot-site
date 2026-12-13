@@ -40,16 +40,20 @@ describe('overview review queue', () => {
    const { default: Overview } = await import('./page')
    const page=await Overview({params:Promise.resolve({slug:'kanset'})})
    render(page)
-   expect(screen.getByText(/pieces need/)).toHaveTextContent('9 pieces need your review.')
+   expect(screen.getByText(/pieces need/)).toHaveTextContent('8 pieces need your review.')
    const next=screen.getByRole('heading',{name:'Review next (3)'}).closest('section')!
-   const overdue=screen.getByRole('heading',{name:'Review overdue (6)'}).closest('section')!
+   const overdue=screen.getByRole('heading',{name:'Review overdue (5)'}).closest('section')!
    const other=screen.getByRole('heading',{name:'Plans and requests (3)'}).closest('section')!
    expect(within(next).getAllByRole('link')).toHaveLength(3)
-   expect(within(overdue).getAllByRole('link')).toHaveLength(6)
+   expect(within(overdue).getAllByRole('link')).toHaveLength(5)
    expect(within(other).getAllByRole('link')).toHaveLength(3)
    for(const row of rows)expect(screen.getAllByRole('link',{name:new RegExp(row.title!.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))})).toHaveLength(1)
    expect(within(overdue).queryByText(/Nov 2|Nov 3/)).not.toBeInTheDocument()
-   expect(within(overdue).getByText('guidance needed')).toBeInTheDocument()
+   const guidance=screen.getByRole('heading',{name:'Awaiting guidance (1)'}).closest('section')!
+   expect(within(guidance).getAllByRole('link')).toHaveLength(1)
+   expect(within(guidance).getByText('guidance needed')).toBeInTheDocument()
+   expect(within(overdue).queryByText('Marriage reported, spouse still in limbo?')).not.toBeInTheDocument()
+   expect(within(overdue).getByText('Canada’s top ten universities: QS 2027')).toBeInTheDocument()
    const activity=screen.getByText('Show recent updates').closest('details')!
    expect(activity).not.toHaveAttribute('open')
    const proof=process.env.QUEUE_PROOF_DIR

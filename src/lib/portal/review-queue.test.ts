@@ -26,10 +26,24 @@ describe('overview review priority', () => {
     expect(queue.overdue).toEqual([])
   })
 
+  it('routes editorial briefs to guidance without hiding other content or changing dates and decisions', () => {
+    const brief = { ...item('kanset-2026-10-marriage-application-update', null), format: 'editorial_brief' }
+    const datedBrief = { ...item('dated-brief', '2026-11-01'), format: 'editorial_brief' }
+    const carousel = { ...item('kanset-2026-10-study-shortlist', null), format: 'carousel' }
+    const published = { ...item('posted-reel', '2026-11-02', 'partially_live'), format: 'reel' }
+    const reviews = [brief, datedBrief, carousel, published]
+    const before = structuredClone(reviews)
+    const queue = groupReviewQueue(reviews, 'kanset', '2026-11-08')
+    expect(ids(queue.guidance)).toEqual(['dated-brief', brief.content_id])
+    expect(ids(queue.overdue)).toEqual([carousel.content_id])
+    expect(queue.next).toEqual([])
+    expect(reviews).toEqual(before)
+  })
+
   it('respects the temporary hold client boundary and removes decided pieces from review groups', () => {
     const held = item('kanset-2026-10-study-shortlist', null)
     expect(ids(groupReviewQueue([held], 'kanset-sandbox', '2026-11-08').next)).toEqual([held.content_id])
     const queue = groupReviewQueue(['approved','scheduled','live','with_dot','archived'].map(state => item(state, '2026-11-02', state)), 'kanset', '2026-11-08')
-    expect(queue).toEqual({ next: [], overdue: [] })
+    expect(queue).toEqual({ next: [], overdue: [], guidance: [] })
   })
 })
